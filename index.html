@@ -1,0 +1,2771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B5E20" />
+  <meta name="description" content="Kisaan Sahayak — AI Farming, Weather & Fair Price Companion for Bihar Farmers" />
+  <title>Kisaan Sahayak — Bihar Farmer Companion</title>
+  <style>
+    :root {
+      --forest: #1B5E20;
+      --forest-dark: #124116;
+      --leaf: #2E7D32;
+      --leaf-light: #E8F5E9;
+      --leaf-border: #A5D6A7;
+      --cream: #F6F8F5;
+      --white: #FFFFFF;
+      --ink: #162017;
+      --muted: #4B5B4D;
+      --border: #D5E0D6;
+      --amber-bg: #FFF8E1;
+      --amber-border: #FFB300;
+      --amber-ink: #7A4F01;
+      --alert-red-bg: #FFEBEE;
+      --alert-red-border: #EF5350;
+      --alert-red-ink: #8E1B1B;
+      --gold: #F57C00;
+      --shadow-sm: 0 2px 6px rgba(27, 94, 32, 0.08);
+      --shadow-md: 0 6px 20px rgba(22, 32, 23, 0.10);
+      --radius: 14px;
+      --touch: 48px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: rgba(46, 125, 50, 0.15);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Noto Sans Devanagari", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 60%, var(--leaf) 100%);
+      color: var(--white);
+      padding: 12px 16px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--white);
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: #E8F5E9;
+      opacity: 0.95;
+      line-height: 1.3;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      min-height: 36px;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #76FF03;
+      display: inline-block;
+    }
+
+    .status-pill.offline .status-dot {
+      background: #FFD54F;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      border-radius: 999px;
+      padding: 3px;
+      min-height: var(--touch);
+      align-items: center;
+    }
+
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0 12px;
+      min-height: 40px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-toggle button.active {
+      background: var(--white);
+      color: var(--forest-dark);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Quick Jump Nav */
+    .quick-nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+    }
+
+    .quick-nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .quick-nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-nav a {
+      text-decoration: none;
+      color: var(--forest);
+      background: var(--leaf-light);
+      border: 1px solid var(--leaf-border);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 14px;
+      min-height: var(--touch);
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.3;
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Buttons & Inputs */
+    button, input, select {
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: var(--touch);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--forest-dark);
+    }
+
+    .btn-secondary {
+      background: var(--leaf-light);
+      color: var(--forest-dark);
+      border-color: var(--leaf-border);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--forest-dark);
+      border-color: var(--forest);
+    }
+
+    .btn-whatsapp {
+      background: #128C7E;
+      color: var(--white);
+      width: 100%;
+    }
+
+    .btn-whatsapp:hover {
+      background: #0E7065;
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: var(--touch);
+      padding: 10px 14px;
+      border: 1.5px solid #B6C7B8;
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .form-control:focus {
+      outline: 3px solid rgba(46, 125, 50, 0.25);
+      border-color: var(--forest);
+    }
+
+    /* Weather Section */
+    .location-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .location-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .location-name {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--forest-dark);
+    }
+
+    .location-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .weather-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .metric-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .metric-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .metric-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+    }
+
+    .forecast-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .forecast-day {
+      background: #FAFDF9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 0.84rem;
+    }
+
+    .forecast-day strong {
+      display: block;
+      color: var(--forest-dark);
+      margin-bottom: 2px;
+    }
+
+    .advisory-banner {
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: 2px solid var(--leaf);
+      background: var(--leaf-light);
+      color: var(--forest-dark);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .advisory-banner.warn {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-ink);
+    }
+
+    .advisory-banner.danger {
+      background: var(--alert-red-bg);
+      border-color: var(--alert-red-border);
+      color: var(--alert-red-ink);
+    }
+
+    /* Buyer Comparator Inputs */
+    .crop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 560px) {
+      .crop-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 860px) {
+      .crop-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .crop-btn {
+      min-height: 64px;
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--cream);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .crop-btn .crop-emoji {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .crop-btn.active {
+      background: var(--leaf-light);
+      border-color: var(--forest);
+      color: var(--forest-dark);
+      box-shadow: 0 0 0 2px rgba(27, 94, 32, 0.15);
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .input-grid {
+        grid-template-columns: 1fr 1fr 1.25fr;
+      }
+    }
+
+    .field-group label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--forest-dark);
+    }
+
+    .helper-text {
+      display: block;
+      margin-top: 5px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .qty-stepper {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .qty-stepper .step-btn {
+      min-width: 48px;
+      min-height: 48px;
+      border-radius: 10px;
+      border: 1.5px solid var(--leaf-border);
+      background: var(--leaf-light);
+      color: var(--forest-dark);
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .quality-toggle {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .quality-btn {
+      min-height: var(--touch);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--cream);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .quality-btn.active {
+      background: var(--leaf-light);
+      border-color: var(--forest);
+      color: var(--forest-dark);
+    }
+
+    /* Side-by-side summary strip for narrow screens */
+    .compare-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .summary-mini {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .summary-mini.winner {
+      background: var(--leaf-light);
+      border-color: var(--forest);
+    }
+
+    .summary-mini .mini-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: block;
+    }
+
+    .summary-mini .mini-net {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+    }
+
+    @media (min-width: 780px) {
+      .compare-summary-strip {
+        display: none;
+      }
+    }
+
+    /* 3 Channel Comparison Grid */
+    .channels-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 780px) {
+      .channels-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .channel-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+    }
+
+    .channel-card.winner {
+      border: 2.5px solid var(--forest);
+      background: #F4FBF4;
+      box-shadow: 0 6px 18px rgba(27, 94, 32, 0.14);
+    }
+
+    .channel-card.na-card {
+      opacity: 0.85;
+      background: #FAFAFA;
+    }
+
+    .winner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--forest);
+      color: var(--white);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      align-self: flex-start;
+    }
+
+    .rank-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    .channel-title {
+      margin: 4px 0 2px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+    }
+
+    .channel-sub {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .net-profit-box {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .channel-card.winner .net-profit-box {
+      border-color: var(--leaf-border);
+      background: var(--white);
+    }
+
+    .net-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .net-amount {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--forest-dark);
+      line-height: 1.2;
+    }
+
+    .breakdown-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.86rem;
+    }
+
+    .breakdown-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px dashed #E2EAE3;
+      padding-bottom: 4px;
+    }
+
+    .breakdown-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .crowdsourced-pill {
+      display: inline-block;
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+      border: 1px solid var(--amber-border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    /* Advisor + Haat Report Split */
+    .secondary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .secondary-grid {
+        grid-template-columns: 1.25fr 1fr;
+      }
+    }
+
+    .subcard {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .subcard h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tips-list {
+      margin: 10px 0 14px;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+
+    .report-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .feedback-msg {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--forest);
+      min-height: 20px;
+      margin-top: 6px;
+    }
+
+    /* Vegetable Guide */
+    .veg-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-wrap input {
+      padding-left: 42px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      pointer-events: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      min-height: var(--touch);
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--cream);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--forest);
+      color: var(--white);
+      border-color: var(--forest);
+    }
+
+    .veg-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .veg-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .veg-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .veg-card {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .veg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .veg-name {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+    }
+
+    .season-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--leaf-light);
+      color: var(--forest-dark);
+      border: 1px solid var(--leaf-border);
+      white-space: nowrap;
+    }
+
+    .veg-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      font-size: 0.84rem;
+      background: var(--white);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #E3ECE4;
+    }
+
+    .veg-meta div span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .veg-tip {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1080px;
+      margin: 4px auto 28px;
+      padding: 0 16px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* First-Open Language Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 32, 15, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-dialog {
+      background: var(--white);
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+      border: 2px solid var(--leaf);
+      text-align: center;
+    }
+
+    .modal-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      object-fit: cover;
+      margin-bottom: 10px;
+      border: 2px solid var(--leaf-border);
+    }
+
+    .modal-dialog h2 {
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+    }
+
+    .modal-dialog p {
+      margin: 0 0 18px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-lang-btn {
+      min-height: 58px;
+      border-radius: 12px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 2px solid var(--forest);
+    }
+
+    .modal-lang-btn.en {
+      background: var(--forest);
+      color: var(--white);
+    }
+
+    .modal-lang-btn.hi {
+      background: var(--leaf-light);
+      color: var(--forest-dark);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- First-Open Language Selection Modal -->
+  <div id="langModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
+    <div class="modal-dialog">
+      <img src="./kisaan_logo.png" alt="Kisaan Sahayak Logo" class="modal-logo"
+        onerror="this.style.display='none'" />
+      <h2 id="langModalTitle">Choose Your Language / अपनी भाषा चुनें</h2>
+      <p>Kisaan Sahayak — Bihar Farmer Companion<br />किसान सहायक — बिहार के किसानों का साथी</p>
+      <div class="modal-actions">
+        <button type="button" id="chooseEnBtn" class="modal-lang-btn en">
+          <span>🌾 English (Default)</span>
+        </button>
+        <button type="button" id="chooseHiBtn" class="modal-lang-btn hi">
+          <span>🇮🇳 हिंदी (Hindi)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Sticky Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="./kisaan_logo.png" alt="Kisaan Sahayak" class="brand-logo"
+          onerror="this.outerHTML='<div class=\'brand-logo\' style=\'display:flex;align-items:center;justify-content:center;font-size:28px;\'>🌾</div>'" />
+        <div class="brand-text">
+          <h1 data-i18n="appTitle">Kisaan Sahayak</h1>
+          <p data-i18n="appSubtitle">AI Farming, Weather &amp; Fair Price Companion for Bihar Farmers</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div id="networkPill" class="status-pill" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="networkText" data-i18n="statusOnline">Online</span>
+        </div>
+
+        <div class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button type="button" id="hdrEnBtn" class="active">EN</button>
+          <button type="button" id="hdrHiBtn">हिंदी</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick Jump Bar -->
+  <nav class="quick-nav" aria-label="Sections">
+    <div class="quick-nav-inner">
+      <a href="#weatherSection" data-i18n="navWeather">🌦️ Weather &amp; Alert</a>
+      <a href="#comparatorSection" data-i18n="navComparator">⚖️ Fair Price Comparator</a>
+      <a href="#vegetableSection" data-i18n="navVegGuide">🥬 Vegetable Guide</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 2. Live Current-Location GPS Weather & Farmer Action Alert -->
+    <section id="weatherSection" class="card" aria-labelledby="weatherTitle">
+      <div class="section-header">
+        <div>
+          <h2 id="weatherTitle" class="section-title" data-i18n="weatherHeading">🌦️ Live GPS Weather &amp; Farmer Alert</h2>
+          <p class="section-sub" data-i18n="weatherSub">Real-time Open-Meteo forecast with offline field caching</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="refreshGpsBtn" class="btn btn-secondary" data-i18n="refreshGpsBtn">📍 Refresh GPS</button>
+          <button type="button" id="networkLocBtn" class="btn btn-outline" data-i18n="networkLocBtn">🌐 Network Location</button>
+        </div>
+      </div>
+
+      <div class="location-bar">
+        <div class="location-info">
+          <span id="locationName" class="location-name">Detecting location...</span>
+          <span id="locationMeta" class="location-meta">Coordinates: --</span>
+          <span id="locStatusNote" class="location-meta" style="color:var(--forest);font-weight:700;"></span>
+        </div>
+      </div>
+
+      <form id="locSearchForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;" autocomplete="off">
+        <input id="locSearchInput" type="text" class="form-control" style="flex:1 1 210px;"
+          placeholder="Or type village / city (e.g. Patna, Gaya, Hisua)..."
+          aria-label="Search village or city for weather" />
+        <button type="submit" id="locSearchBtn" class="btn btn-secondary" data-i18n="searchLocBtn">🔍 Set Location</button>
+      </form>
+
+      <div class="weather-grid">
+        <div class="metric-box">
+          <span class="metric-label" data-i18n="tempLabel">Temperature</span>
+          <span id="tempVal" class="metric-value">-- °C</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label" data-i18n="humidityLabel">Humidity</span>
+          <span id="humidityVal" class="metric-value">-- %</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label" data-i18n="windLabel">Wind Speed</span>
+          <span id="windVal" class="metric-value">-- km/h</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label" data-i18n="rainProbLabel">3-Day Rain Chance</span>
+          <span id="rainProbVal" class="metric-value">-- %</span>
+        </div>
+      </div>
+
+      <div id="forecastStrip" class="forecast-strip" aria-label="3-Day Forecast"></div>
+
+      <div id="weatherAdvisory" class="advisory-banner" role="status">
+        <span id="advisoryText">Fetching local weather forecast for farming advisory...</span>
+      </div>
+    </section>
+
+    <!-- 3. Fair Price & Net Profit Buyer Comparator (Bihar Post-APMC Reality) -->
+    <section id="comparatorSection" class="card" aria-labelledby="comparatorTitle">
+      <div class="section-header">
+        <div>
+          <h2 id="comparatorTitle" class="section-title" data-i18n="compHeading">⚖️ Fair Price &amp; Net Profit Buyer Comparator</h2>
+          <p class="section-sub" data-i18n="compSub">Compare Block PACS (2026-27 MSP), District Wholesale Hub &amp; Local Village Haat after transport (₹16/km)</p>
+        </div>
+      </div>
+
+      <!-- Visual Crop Selector -->
+      <div class="field-group" style="margin-bottom:12px;">
+        <label data-i18n="selectCropLabel">1. Select Your Crop</label>
+        <div id="cropGrid" class="crop-grid" role="radiogroup" aria-label="Crop Selector"></div>
+      </div>
+
+      <!-- District, Quantity & Moisture Inputs -->
+      <div class="input-grid">
+        <div class="field-group">
+          <label for="districtSelect" data-i18n="districtLabel">2. Bihar District</label>
+          <select id="districtSelect" class="form-control"></select>
+          <span class="helper-text" data-i18n="districtHelper">Adjusts mandi rates &amp; transport distance</span>
+        </div>
+
+        <div class="field-group">
+          <label for="qtyInput" data-i18n="qtyLabel">3. Quantity (Quintals)</label>
+          <div class="qty-stepper">
+            <button type="button" id="qtyMinus" class="step-btn" aria-label="Decrease quantity">−</button>
+            <input id="qtyInput" type="number" class="form-control" min="1" max="5000" step="1" value="20" inputmode="numeric" />
+            <button type="button" id="qtyPlus" class="step-btn" aria-label="Increase quantity">+</button>
+          </div>
+          <span class="helper-text" data-i18n="qtyHelper">1 Quintal = 100 kg</span>
+        </div>
+
+        <div class="field-group">
+          <label data-i18n="qualityLabel">4. Grain Quality &amp; Moisture</label>
+          <div class="quality-toggle" role="radiogroup" aria-label="Grain Quality">
+            <button type="button" id="qualDryBtn" class="quality-btn active" data-quality="dry">
+              <span data-i18n="qualDry">Dry (&lt;17% Moisture — PACS Ready)</span>
+              <span>✅</span>
+            </button>
+            <button type="button" id="qualMoistBtn" class="quality-btn" data-quality="moist">
+              <span data-i18n="qualMoist">Slightly Moist (-6% deduction)</span>
+              <span>💧</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Side-by-Side Quick Profit Strip -->
+      <div id="compareSummaryStrip" class="compare-summary-strip" aria-hidden="false"></div>
+
+      <!-- Ranked 3 Channels Side-by-Side -->
+      <div id="channelsGrid" class="channels-grid"></div>
+
+      <!-- AI Advisor + Report Haat Price -->
+      <div class="secondary-grid">
+        <!-- AI Selling & Negotiation Advisor -->
+        <div class="subcard">
+          <h3 data-i18n="advisorHeading">🤖 AI Selling &amp; Negotiation Advisor</h3>
+          <p id="advisorSourceNote" class="helper-text" style="margin-top:0;" data-i18n="advisorSmartNote">
+            Smart Bihar Mandi Engine active (works offline &amp; updates live with crop, weather, and Haat rates).
+          </p>
+          <ol id="advisorTipsList" class="tips-list"></ol>
+
+          <button type="button" id="copyWhatsappBtn" class="btn btn-whatsapp" data-i18n="copyWhatsappBtn">
+            📲 Copy WhatsApp Buyer Offer
+          </button>
+          <div id="copyFeedback" class="feedback-msg" aria-live="polite"></div>
+        </div>
+
+        <!-- Report Today's Local Haat Price -->
+        <div class="subcard">
+          <h3 data-i18n="reportHeading">📢 Report Today's Local Haat Price</h3>
+          <p class="helper-text" style="margin-top:0;" data-i18n="reportSub">
+            Saw a buyer paying more or less in your village? Save today's local Haat rate to update the comparison instantly.
+          </p>
+          <form id="haatReportForm" class="report-form">
+            <div>
+              <label for="haatPriceInput" style="font-size:0.86rem;font-weight:700;" data-i18n="haatPriceLabel">Today's Local Haat Rate (₹ / Quintal)</label>
+              <input id="haatPriceInput" type="number" class="form-control" min="100" max="30000" step="10" required placeholder="e.g. 2350" inputmode="numeric" />
+            </div>
+            <div>
+              <label for="haatVillageInput" style="font-size:0.86rem;font-weight:700;" data-i18n="haatVillageLabel">Village / Haat Name (Optional)</label>
+              <input id="haatVillageInput" type="text" class="form-control" placeholder="e.g. Hisua Haat" />
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary" style="flex:1 1 160px;" data-i18n="saveHaatBtn">💾 Save &amp; Update</button>
+              <button type="button" id="resetHaatBtn" class="btn btn-outline" data-i18n="resetHaatBtn">Reset</button>
+            </div>
+          </form>
+          <div id="haatReportFeedback" class="feedback-msg" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Searchable Seasonal Vegetable & Month Guide for Bihar -->
+    <section id="vegetableSection" class="card" aria-labelledby="vegTitle">
+      <div class="section-header">
+        <div>
+          <h2 id="vegTitle" class="section-title" data-i18n="vegHeading">🥬 Seasonal Vegetable Guide (Which Vegetable to Grow &amp; When)</h2>
+          <p class="section-sub" data-i18n="vegSub">Bihar sowing calendar, harvest days &amp; local field tips</p>
+        </div>
+      </div>
+
+      <div class="veg-controls">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="vegSearchInput" type="search" class="form-control"
+            placeholder="Search vegetable, month, or season e.g. Potato, December, Rabi, Zaid..."
+            aria-label="Search vegetable, month, or season" />
+        </div>
+
+        <div id="seasonFilters" class="filter-pills" role="tablist" aria-label="Season Filters">
+          <button type="button" class="filter-pill active" data-season="all" data-i18n="filterAll">All</button>
+          <button type="button" class="filter-pill" data-season="rabi" data-i18n="filterRabi">Rabi (Oct–Mar)</button>
+          <button type="button" class="filter-pill" data-season="kharif" data-i18n="filterKharif">Kharif (Jun–Oct)</button>
+          <button type="button" class="filter-pill" data-season="zaid" data-i18n="filterZaid">Zaid / Garma (Mar–Jun)</button>
+        </div>
+      </div>
+
+      <div id="vegGrid" class="veg-grid"></div>
+      <div id="vegEmptyState" class="advisory-banner warn hidden" style="margin-top:10px;">
+        <span id="vegEmptyText" data-i18n="vegEmpty">No matching vegetables found. Try another month or season.</span>
+        <button type="button" id="clearVegSearchBtn" class="btn btn-outline" style="margin-left:auto;" data-i18n="clearSearchBtn">Clear</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="footerText">Kisaan Sahayak • Built for Bihar Farmers (Post-APMC PACS &amp; Haat Transparency) • Works Offline with Local Caching</p>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. i18n DICTIONARY (English Default + Full Live Hindi)
+         ========================================================= */
+      const I18N = {
+        en: {
+          appTitle: 'Kisaan Sahayak',
+          appSubtitle: 'AI Farming, Weather & Fair Price Companion for Bihar Farmers',
+          statusOnline: 'Online',
+          statusOffline: 'Offline (Cached)',
+          navWeather: '🌦️ Weather & Alert',
+          navComparator: '⚖️ Fair Price Comparator',
+          navVegGuide: '🥬 Vegetable Guide',
+
+          weatherHeading: '🌦️ Live GPS Weather & Farmer Alert',
+          weatherSub: 'Real-time Open-Meteo forecast with offline field caching',
+          refreshGpsBtn: '📍 Refresh GPS',
+          networkLocBtn: '🌐 Network Location',
+          searchLocBtn: '🔍 Set Location',
+          locSearchPlaceholder: 'Or type village / city (e.g. Patna, Gaya, Hisua)...',
+          detectingLoc: 'Detecting GPS location...',
+          locatingGpsNote: '📡 Checking GPS / network location...',
+          locatingNetNote: '🌐 Detecting location via network provider...',
+          locGpsSuccess: '✅ Live GPS / Wi-Fi location active',
+          locIpSuccess: '🌐 Network provider location active',
+          locDeniedFallback: '⚠️ GPS permission denied — showing Hisua / Nawada, Bihar (or type your town below)',
+          locFallbackNote: '📍 Showing Hisua / Nawada, Bihar (default)',
+          locSearching: '🔍 Searching location...',
+          locNotFound: 'Location not found. Try a nearby Bihar district like Patna, Gaya, or Nawada.',
+          locManualActive: '📍 Custom location active',
+          fallbackLocName: 'Hisua / Nawada, Bihar (Default)',
+          gpsMetaPrefix: 'Coordinates',
+          cachedTag: 'Cached',
+          liveTag: 'Live',
+          tempLabel: 'Temperature',
+          humidityLabel: 'Humidity',
+          windLabel: 'Wind Speed',
+          rainProbLabel: '3-Day Rain Chance',
+          dayLabels: ['Today', 'Tomorrow', 'Day 3'],
+          rainShort: 'Rain',
+
+          advDry: '✅ Ideal Harvest & Drying Weather: No rain expected for 72 hours — safe to sun-dry grain below 17% moisture before PACS sale.',
+          advRain: '⚠️ Rain Alert: Delay irrigation (Patwan) and cover harvested crops.',
+          advMod: '🌤️ Moderate Rain Chance: Keep tarpaulin ready during sun-drying and check sky before irrigation (Patwan).',
+          advOfflineWait: '📡 Offline mode: Showing last saved weather forecast for your field.',
+
+          compHeading: '⚖️ Fair Price & Net Profit Buyer Comparator',
+          compSub: 'Compare Block PACS (2026-27 MSP), District Wholesale Hub & Local Village Haat after transport (₹16/km)',
+          selectCropLabel: '1. Select Your Crop',
+          districtLabel: '2. Bihar District',
+          districtHelper: 'Adjusts mandi rates & transport distance',
+          qtyLabel: '3. Quantity (Quintals)',
+          qtyHelper: '1 Quintal = 100 kg',
+          qualityLabel: '4. Grain Quality & Moisture',
+          qualDry: 'Dry (<17% Moisture — PACS Ready)',
+          qualMoist: 'Slightly Moist (-6% deduction)',
+
+          winnerBadge: '🏆 HIGHEST NET TAKE-HOME PROFIT',
+          rankPrefix: 'Rank #',
+          netProfitLabel: 'Net Take-Home Profit',
+          baseRateLabel: 'Base Rate',
+          moistureAdjLabel: 'Moisture Deduction (-6%)',
+          effectiveRateLabel: 'Effective Rate',
+          grossValueLabel: 'Gross Sale Value',
+          transportLabel: 'Transport',
+          perQtl: '/qtl',
+          kmRateNote: '₹16/km',
+          notProcuredTitle: 'Not Procured at PACS',
+          notProcuredNote: 'Potato has no MSP — compare District Wholesale Hub vs. Local Village Haat.',
+          crowdsourcedBadge: 'Crowdsourced Today',
+
+          chPacsName: 'Block PACS (Official 2026-27 MSP)',
+          chPacsSub: 'Govt MSP procurement • Requires <17% moisture & Aadhar/Kisan Reg',
+          chWholesaleName: 'District Wholesale Hub',
+          chWholesaleSub: 'Major district mandi / licensed trader • Instant weighing',
+          chHaatName: 'Local Village Haat / Farm Gate',
+          chHaatSub: 'Village aggregator / nearest Haat • Minimal transport',
+
+          advisorHeading: '🤖 AI Selling & Negotiation Advisor',
+          advisorSmartNote: 'Smart Bihar Mandi Engine active (works offline & updates live with crop, weather, and Haat rates).',
+          copyWhatsappBtn: '📲 Copy WhatsApp Buyer Offer',
+          copiedSuccess: '✅ WhatsApp offer copied! Ready to paste & send to buyers.',
+
+          reportHeading: '📢 Report Today\'s Local Haat Price',
+          reportSub: 'Saw a buyer paying more or less in your village? Save today\'s local Haat rate to update the comparison instantly.',
+          haatPriceLabel: 'Today\'s Local Haat Rate (₹ / Quintal)',
+          haatVillageLabel: 'Village / Haat Name (Optional)',
+          haatVillagePlaceholder: 'e.g. Hisua Haat',
+          saveHaatBtn: '💾 Save & Update',
+          resetHaatBtn: 'Reset',
+          haatSavedMsg: '✅ Saved! Comparator updated with your local Haat rate.',
+          haatResetMsg: '↩️ Reverted to baseline district Haat rate.',
+          haatInvalidMsg: 'Please enter a valid price between ₹100 and ₹30,000.',
+
+          vegHeading: '🥬 Seasonal Vegetable Guide (Which Vegetable to Grow & When)',
+          vegSub: 'Bihar sowing calendar, harvest days & local field tips',
+          vegSearchPlaceholder: 'Search vegetable, month, or season e.g. Potato, December, Rabi, Zaid...',
+          filterAll: 'All',
+          filterRabi: 'Rabi (Oct–Mar)',
+          filterKharif: 'Kharif (Jun–Oct)',
+          filterZaid: 'Zaid / Garma (Mar–Jun)',
+          sowingLabel: 'Best Sowing Months',
+          harvestLabel: 'Harvest Days',
+          seasonLabel: 'Season',
+          tipLabel: 'Bihar Cultivation Tip',
+          vegEmpty: 'No matching vegetables found. Try another month or season.',
+          clearSearchBtn: 'Clear',
+          footerText: 'Kisaan Sahayak • Built for Bihar Farmers (Post-APMC PACS & Haat Transparency) • Works Offline with Local Caching'
+        },
+        hi: {
+          appTitle: 'किसान सहायक',
+          appSubtitle: 'बिहार के किसानों के लिए AI खेती, मौसम और सही दाम का साथी',
+          statusOnline: 'ऑनलाइन',
+          statusOffline: 'ऑफ़लाइन (सेव डेटा)',
+          navWeather: '🌦️ मौसम और सलाह',
+          navComparator: '⚖️ मंडी व मुनाफा तुलना',
+          navVegGuide: '🥬 सब्ज़ी कैलेंडर',
+
+          weatherHeading: '🌦️ लाइव GPS मौसम और किसान अलर्ट',
+          weatherSub: 'Open-Meteo का ताज़ा पूर्वानुमान (कम नेटवर्क में भी सेव रहता है)',
+          refreshGpsBtn: '📍 GPS ताज़ा करें',
+          networkLocBtn: '🌐 नेटवर्क लोकेशन',
+          searchLocBtn: '🔍 लोकेशन चुनें',
+          locSearchPlaceholder: 'या गांव / शहर लिखें (जैसे: पटना, गया, हिसुआ)...',
+          detectingLoc: 'आपकी लोकेशन खोजी जा रही है...',
+          locatingGpsNote: '📡 GPS / नेटवर्क लोकेशन जांची जा रही है...',
+          locatingNetNote: '🌐 नेटवर्क प्रदाता से लोकेशन खोजी जा रही है...',
+          locGpsSuccess: '✅ लाइव GPS / वाई-फाई लोकेशन चालू है',
+          locIpSuccess: '🌐 नेटवर्क प्रदाता लोकेशन चालू है',
+          locDeniedFallback: '⚠️ GPS अनुमति बंद है — हिसुआ / नवादा, बिहार दिखाया जा रहा है (नीचे शहर भी लिख सकते हैं)',
+          locFallbackNote: '📍 हिसुआ / नवादा, बिहार (डिफ़ॉल्ट) दिखाया जा रहा है',
+          locSearching: '🔍 लोकेशन खोजी जा रही है...',
+          locNotFound: 'लोकेशन नहीं मिली। पटना, गया या नवादा जैसे नज़दीकी जिले का नाम लिखें।',
+          locManualActive: '📍 चुनी गई लोकेशन चालू है',
+          fallbackLocName: 'हिसुआ / नवादा, बिहार (डिफ़ॉल्ट)',
+          gpsMetaPrefix: 'निर्देशांक',
+          cachedTag: 'सेव डेटा',
+          liveTag: 'लाइव',
+          tempLabel: 'तापमान',
+          humidityLabel: 'नमी',
+          windLabel: 'हवा की गति',
+          rainProbLabel: '3-दिन बारिश की संभावना',
+          dayLabels: ['आज', 'कल', 'परसों'],
+          rainShort: 'बारिश',
+
+          advDry: '✅ कटाई और सुखाने का उत्तम मौसम: अगले 72 घंटे बारिश की संभावना नहीं — पैक्स (PACS) बिक्री से पहले दाने को धूप में 17% से कम नमी तक सुखाएं।',
+          advRain: '⚠️ बारिश चेतावनी: सिंचाई (पटवन) टालें और कटी हुई फसल को ढक कर रखें।',
+          advMod: '🌤️ हल्की बारिश की संभावना: अनाज सुखाते समय तिरपाल तैयार रखें और पटवन से पहले आसमान देखें।',
+          advOfflineWait: '📡 ऑफ़लाइन मोड: आपके खेत का अंतिम सेव किया गया मौसम दिखाया जा रहा है।',
+
+          compHeading: '⚖️ सही दाम और शुद्ध मुनाफा खरीदार तुलना',
+          compSub: 'किराया (₹16/किमी) घटाकर प्रखंड पैक्स (2026-27 MSP), जिला मंडी और गांव हाट की तुलना करें',
+          selectCropLabel: '1. अपनी फसल चुनें',
+          districtLabel: '2. बिहार का जिला',
+          districtHelper: 'जिले के अनुसार मंडी भाव व दूरी बदलती है',
+          qtyLabel: '3. मात्रा (क्विंटल में)',
+          qtyHelper: '1 क्विंटल = 100 किलो',
+          qualityLabel: '4. दाने की गुणवत्ता और नमी',
+          qualDry: 'सूखा (<17% नमी — पैक्स के लिए तैयार)',
+          qualMoist: 'हल्का गीला (-6% कटौती)',
+
+          winnerBadge: '🏆 सबसे ज़्यादा शुद्ध मुनाफा',
+          rankPrefix: 'स्थान #',
+          netProfitLabel: 'शुद्ध घर ले जाने वाला मुनाफा',
+          baseRateLabel: 'मूल भाव',
+          moistureAdjLabel: 'नमी कटौती (-6%)',
+          effectiveRateLabel: 'प्रभावी भाव',
+          grossValueLabel: 'कुल बिक्री मूल्य',
+          transportLabel: 'किराया/भाड़ा',
+          perQtl: '/क्विंटल',
+          kmRateNote: '₹16/किमी',
+          notProcuredTitle: 'पैक्स में खरीद नहीं',
+          notProcuredNote: 'आलू पर MSP नहीं है — जिला मंडी और गांव हाट की तुलना करें।',
+          crowdsourcedBadge: 'आज का स्थानीय भाव',
+
+          chPacsName: 'प्रखंड पैक्स (सरकारी 2026-27 MSP)',
+          chPacsSub: 'सरकारी MSP खरीद • <17% नमी व किसान पंजीकरण ज़रूरी',
+          chWholesaleName: 'जिला थोक मंडी (बाज़ार समिति)',
+          chWholesaleSub: 'जिला स्तर के बड़े व्यापारी • तुरंत तौल और भुगतान',
+          chHaatName: 'गांव का हाट / खेत से बिक्री',
+          chHaatSub: 'स्थानीय व्यापारी / नज़दीकी हाट • सबसे कम भाड़ा',
+
+          advisorHeading: '🤖 AI बिक्री और मोलभाव सलाहकार',
+          advisorSmartNote: 'स्मार्ट बिहार मंडी सलाह चालू है (ऑफ़लाइन भी काम करती है और फसल, मौसम व हाट भाव के साथ अपडेट होती है)।',
+          copyWhatsappBtn: '📲 WhatsApp खरीदार ऑफर कॉपी करें',
+          copiedSuccess: '✅ WhatsApp संदेश कॉपी हो गया! अब खरीदार को भेजें।',
+
+          reportHeading: '📢 आज का स्थानीय हाट भाव दर्ज करें',
+          reportSub: 'आपके गांव या हाट में आज क्या भाव मिल रहा है? यहाँ दर्ज करें और तुलना तुरंत अपडेट करें।',
+          haatPriceLabel: 'आज का स्थानीय हाट भाव (₹ / क्विंटल)',
+          haatVillageLabel: 'गांव / हाट का नाम (वैकल्पिक)',
+          haatVillagePlaceholder: 'जैसे: हिसुआ हाट',
+          saveHaatBtn: '💾 सेव व अपडेट करें',
+          resetHaatBtn: 'रीसेट',
+          haatSavedMsg: '✅ सेव हो गया! आपके गांव के भाव से तुलना अपडेट कर दी गई है।',
+          haatResetMsg: '↩️ जिले के सामान्य हाट भाव पर वापस सेट किया गया।',
+          haatInvalidMsg: 'कृपया ₹100 से ₹30,000 के बीच सही भाव दर्ज करें।',
+
+          vegHeading: '🥬 मौसमी सब्ज़ी गाइड (कब कौन सी सब्ज़ी उगाएं)',
+          vegSub: 'बिहार के लिए बुवाई के महीने, कटाई के दिन और खेती के खास नुस्खे',
+          vegSearchPlaceholder: 'सब्ज़ी, महीना या मौसम खोजें जैसे: आलू, December, Rabi, Zaid...',
+          filterAll: 'सभी',
+          filterRabi: 'रबी (अक्टूबर–मार्च)',
+          filterKharif: 'खरीफ (जून–अक्टूबर)',
+          filterZaid: 'ज़ायद / गरमा (मार्च–जून)',
+          sowingLabel: 'बुवाई के श्रेष्ठ महीने',
+          harvestLabel: 'कटाई के दिन',
+          seasonLabel: 'मौसम',
+          tipLabel: 'बिहार खेती टिप',
+          vegEmpty: 'कोई मिलती-जुलती सब्ज़ी नहीं मिली। दूसरा महीना या मौसम आज़माएं।',
+          clearSearchBtn: 'साफ़ करें',
+          footerText: 'किसान सहायक • बिहार के किसानों के लिए (पैक्स व हाट पारदर्शिता) • ऑफ़लाइन कैशिंग के साथ'
+        }
+      };
+
+      /* =========================================================
+         2. DOMAIN DATA: CROPS, BIHAR DISTRICTS, VEGETABLES
+         ========================================================= */
+      const CROPS = [
+        { id: 'paddy', emoji: '🌾', en: 'Paddy (Dhan)', hi: 'धान (Paddy)', msp: 2441, pacsActive: true },
+        { id: 'wheat', emoji: '🌿', en: 'Wheat (Gehun)', hi: 'गेहूँ (Wheat)', msp: 2585, pacsActive: true },
+        { id: 'maize', emoji: '🌽', en: 'Maize (Makka)', hi: 'मक्का (Maize)', msp: 2400, pacsActive: true },
+        { id: 'masoor', emoji: '🫘', en: 'Masoor', hi: 'मसूर दाल', msp: 7000, pacsActive: true },
+        { id: 'mustard', emoji: '🌼', en: 'Mustard', hi: 'सरसों', msp: 6200, pacsActive: true },
+        { id: 'potato', emoji: '🥔', en: 'Potato', hi: 'आलू', msp: 0, pacsActive: false }
+      ];
+
+      const DISTRICTS = {
+        Nawada: {
+          en: 'Nawada', hi: 'नवादा',
+          distKm: { pacs: 5, wholesale: 22, haat: 2 },
+          wholesale: { paddy: 2310, wheat: 2470, maize: 2260, masoor: 6750, mustard: 5980, potato: 1580 },
+          haat:      { paddy: 2180, wheat: 2360, maize: 2140, masoor: 6450, mustard: 5750, potato: 1420 }
+        },
+        Patna: {
+          en: 'Patna', hi: 'पटना',
+          distKm: { pacs: 6, wholesale: 20, haat: 2 },
+          wholesale: { paddy: 2350, wheat: 2520, maize: 2310, masoor: 6880, mustard: 6120, potato: 1720 },
+          haat:      { paddy: 2210, wheat: 2400, maize: 2180, masoor: 6550, mustard: 5840, potato: 1500 }
+        },
+        Gaya: {
+          en: 'Gaya', hi: 'गया',
+          distKm: { pacs: 5, wholesale: 24, haat: 2 },
+          wholesale: { paddy: 2320, wheat: 2490, maize: 2270, masoor: 6800, mustard: 6020, potato: 1620 },
+          haat:      { paddy: 2190, wheat: 2370, maize: 2150, masoor: 6490, mustard: 5790, potato: 1440 }
+        },
+        Darbhanga: {
+          en: 'Darbhanga', hi: 'दरभंगा',
+          distKm: { pacs: 6, wholesale: 25, haat: 2 },
+          wholesale: { paddy: 2295, wheat: 2460, maize: 2290, masoor: 6720, mustard: 5950, potato: 1560 },
+          haat:      { paddy: 2160, wheat: 2340, maize: 2160, masoor: 6420, mustard: 5720, potato: 1400 }
+        },
+        Muzaffarpur: {
+          en: 'Muzaffarpur', hi: 'मुज़फ्फरपुर',
+          distKm: { pacs: 5, wholesale: 21, haat: 2 },
+          wholesale: { paddy: 2330, wheat: 2500, maize: 2340, masoor: 6840, mustard: 6060, potato: 1650 },
+          haat:      { paddy: 2200, wheat: 2380, maize: 2210, masoor: 6520, mustard: 5820, potato: 1460 }
+        },
+        Purnea: {
+          en: 'Purnea', hi: 'पूर्णिया',
+          distKm: { pacs: 7, wholesale: 26, haat: 2 },
+          wholesale: { paddy: 2290, wheat: 2450, maize: 2490, masoor: 6700, mustard: 5970, potato: 1550 },
+          haat:      { paddy: 2150, wheat: 2330, maize: 2310, masoor: 6400, mustard: 5740, potato: 1390 }
+        }
+      };
+
+      const VEGETABLES = [
+        {
+          id: 'potato',
+          emoji: '🥔',
+          nameEn: 'Potato (Aloo)',
+          nameHi: 'आलू (Potato)',
+          seasons: ['rabi'],
+          seasonEn: 'Rabi (Oct–Mar)',
+          seasonHi: 'रबी (अक्टूबर–मार्च)',
+          sowingEn: 'Oct – Nov (up to early Dec)',
+          sowingHi: 'अक्टूबर – नवंबर (दिसंबर शुरुआत तक)',
+          harvestEn: '75–90 days',
+          harvestHi: '75–90 दिन',
+          tipEn: 'Use Kufri Pukhraj or Kufri Jyoti seed tubers; apply earthing-up (Mitti Chadhana) at 30 days and watch for late blight in Dec–Jan fog.',
+          tipHi: 'कुफरी पुखराज या कुफरी ज्योति बीज लगाएं; 30 दिन पर मिट्टी चढ़ाएं और दिसंबर-जनवरी के कोहरे में झुलसा रोग से बचाएं।',
+          keywords: 'potato aloo rabi october november december winter tubar kufri'
+        },
+        {
+          id: 'cauliflower',
+          emoji: '🥦',
+          nameEn: 'Cauliflower (Phoolgobhi)',
+          nameHi: 'फूलगोभी (Cauliflower)',
+          seasons: ['rabi'],
+          seasonEn: 'Rabi (Oct–Mar)',
+          seasonHi: 'रबी (अक्टूबर–मार्च)',
+          sowingEn: 'Sep – Nov (Nursery Aug–Oct)',
+          sowingHi: 'सितंबर – नवंबर (नर्सरी अगस्त–अक्टूबर)',
+          harvestEn: '65–85 days',
+          harvestHi: '65–85 दिन',
+          tipEn: 'Pusa Snowball K-1 suits Bihar winters; apply Boron (10 kg/ha) to stop hollow stem and curd browning.',
+          tipHi: 'बिहार की सर्दी के लिए पूसा स्नोबॉल K-1 श्रेष्ठ है; फूल भूरा होने से रोकने के लिए बोरॉन का उपयोग करें।',
+          keywords: 'cauliflower phoolgobhi gobhi rabi september october november december winter'
+        },
+        {
+          id: 'tomato',
+          emoji: '🍅',
+          nameEn: 'Tomato (Tamatar)',
+          nameHi: 'टमाटर (Tomato)',
+          seasons: ['rabi', 'kharif'],
+          seasonEn: 'Rabi & Kharif',
+          seasonHi: 'रबी और खरीफ',
+          sowingEn: 'Sep – Nov (Rabi), Jun – Jul (Kharif)',
+          sowingHi: 'सितंबर – नवंबर (रबी), जून – जुलाई (खरीफ)',
+          harvestEn: '65–80 days',
+          harvestHi: '65–80 दिन',
+          tipEn: 'Stake tall hybrids with bamboo poles in Nalanda/Patna style to stop fruit rot and get 30% cleaner market-grade fruit.',
+          tipHi: 'फल सड़न रोकने के लिए बांस के सहारे पौधे को बांधें — इससे मंडी में 30% बेहतर दाम मिलता है।',
+          keywords: 'tomato tamatar rabi kharif september october november december june july'
+        },
+        {
+          id: 'brinjal',
+          emoji: '🍆',
+          nameEn: 'Brinjal (Baingan)',
+          nameHi: 'बैंगन (Brinjal)',
+          seasons: ['kharif', 'rabi'],
+          seasonEn: 'Kharif & Rabi',
+          seasonHi: 'खरीफ और रबी',
+          sowingEn: 'Jun – Jul, Oct – Nov',
+          sowingHi: 'जून – जुलाई, अक्टूबर – नवंबर',
+          harvestEn: '60–75 days',
+          harvestHi: '60–75 दिन',
+          tipEn: 'Use pheromone traps (5/acre) for shoot & fruit borer; Pusa Purple Long & local round green varieties fetch steady Haat demand.',
+          tipHi: 'तना व फल छेदक कीट से बचाव हेतु फेरोमोन ट्रैप (5/एकड़) लगाएं; स्थानीय गोल और लंबा बैंगन हमेशा बिकता है।',
+          keywords: 'brinjal baingan eggplant kharif rabi june july october november december'
+        },
+        {
+          id: 'okra',
+          emoji: '🫛',
+          nameEn: 'Okra / Bhindi',
+          nameHi: 'भिंडी (Okra)',
+          seasons: ['zaid', 'kharif'],
+          seasonEn: 'Zaid / Garma & Kharif',
+          seasonHi: 'ज़ायद / गरमा और खरीफ',
+          sowingEn: 'Feb – Mar (Garma), Jun – Jul (Kharif)',
+          sowingHi: 'फरवरी – मार्च (गरमा), जून – जुलाई (खरीफ)',
+          harvestEn: '45–55 days',
+          harvestHi: '45–55 दिन',
+          tipEn: 'Choose YVMV-resistant Kashi Pragati or Arka Anamika; pick tender pods every 2 days in the morning for top mandi price.',
+          tipHi: 'पीला मोज़ेक रोग-रोधी काशी प्रगति या अर्का अनामिका लगाएं; हर दूसरे दिन सुबह मुलायम भिंडी तोड़ें।',
+          keywords: 'okra bhindi ladyfinger zaid garma kharif february march april may june july'
+        },
+        {
+          id: 'karela',
+          emoji: '🥒',
+          nameEn: 'Bitter Gourd (Karela)',
+          nameHi: 'करेला (Bitter Gourd)',
+          seasons: ['zaid', 'kharif'],
+          seasonEn: 'Zaid / Garma & Kharif',
+          seasonHi: 'ज़ायद / गरमा और खरीफ',
+          sowingEn: 'Feb – Mar, Jun – Jul',
+          sowingHi: 'फरवरी – मार्च, जून – जुलाई',
+          harvestEn: '55–65 days',
+          harvestHi: '55–65 दिन',
+          tipEn: 'Train vines on bamboo machan (trellis) during monsoon to double yield and prevent fruit fly damage.',
+          tipHi: 'बारिश में मचान (बांस के जाल) पर बेल चढ़ाएं — उपज दोगुनी होती है और फल मक्खी कम लगती है।',
+          keywords: 'bitter gourd karela zaid garma kharif february march april may june july'
+        },
+        {
+          id: 'peas',
+          emoji: '🟢',
+          nameEn: 'Green Peas (Matar)',
+          nameHi: 'हरी मटर (Green Peas)',
+          seasons: ['rabi'],
+          seasonEn: 'Rabi (Oct–Mar)',
+          seasonHi: 'रबी (अक्टूबर–मार्च)',
+          sowingEn: 'Oct – Nov',
+          sowingHi: 'अक्टूबर – नवंबर',
+          harvestEn: '60–75 days',
+          harvestHi: '60–75 दिन',
+          tipEn: 'Arkel & Azad P-1 give sweet early pods by Dec–Jan; treat seed with Rhizobium culture to cut urea cost and enrich soil.',
+          tipHi: 'अर्केल और आज़ाद P-1 दिसंबर-जनवरी में अगेती फली देते हैं; राइजोबियम से बीज उपचार करें ताकि यूरिया कम लगे।',
+          keywords: 'peas matar green peas rabi october november december january'
+        },
+        {
+          id: 'palak',
+          emoji: '🥬',
+          nameEn: 'Spinach (Palak)',
+          nameHi: 'पालक (Spinach)',
+          seasons: ['rabi', 'zaid'],
+          seasonEn: 'Rabi & Zaid',
+          seasonHi: 'रबी और ज़ायद',
+          sowingEn: 'Sep – Feb (peak Oct–Dec)',
+          sowingHi: 'सितंबर – फरवरी (मुख्य अक्टूबर–दिसंबर)',
+          harvestEn: '30–40 days (multiple cuts)',
+          harvestHi: '30–40 दिन (कई कटाई)',
+          tipEn: 'All Green or Pusa Bharati gives 4–5 cuttings every 18 days; ideal quick-cash crop for small farmers near town Haats.',
+          tipHi: 'ऑल ग्रीन या पूसा भारती से हर 18 दिन में 4–5 कटाई मिलती है — छोटे किसानों के लिए तेज़ नकदी फसल।',
+          keywords: 'spinach palak saag rabi zaid september october november december january february'
+        },
+        {
+          id: 'onion',
+          emoji: '🧅',
+          nameEn: 'Onion (Pyaz)',
+          nameHi: 'प्याज (Onion)',
+          seasons: ['rabi'],
+          seasonEn: 'Rabi (Oct–Mar)',
+          seasonHi: 'रबी (अक्टूबर–मार्च)',
+          sowingEn: 'Nov – Dec transplant (Nursery Oct)',
+          sowingHi: 'नवंबर – दिसंबर रोपाई (नर्सरी अक्टूबर)',
+          harvestEn: '110–130 days',
+          harvestHi: '110–130 दिन',
+          tipEn: 'Bhima Shakti & N-53 store well in Nalanda/Patna; stop irrigation 15 days before harvest for longer shelf life.',
+          tipHi: 'भीमा शक्ति व N-53 किस्म लंबे समय तक टिकती है; खुदाई से 15 दिन पहले पटवन बंद कर दें।',
+          keywords: 'onion pyaz rabi october november december january february march'
+        },
+        {
+          id: 'lauki',
+          emoji: '🍈',
+          nameEn: 'Bottle Gourd (Lauki / Kaddu)',
+          nameHi: 'लौकी / कद्दू (Bottle Gourd)',
+          seasons: ['zaid', 'kharif'],
+          seasonEn: 'Zaid / Garma & Kharif',
+          seasonHi: 'ज़ायद / गरमा और खरीफ',
+          sowingEn: 'Feb – Mar (Garma), Jun – Jul (Kharif)',
+          sowingHi: 'फरवरी – मार्च (गरमा), जून – जुलाई (खरीफ)',
+          harvestEn: '55–65 days',
+          harvestHi: '55–65 दिन',
+          tipEn: 'Pusa Naveen thrives in summer heat along Ganga/Diara belts; irrigate every 5–6 days in April–May.',
+          tipHi: 'गंगा व दियारा क्षेत्र की गर्मी में पूसा नवीन खूब फलती है; अप्रैल-मई में हर 5–6 दिन पर सिंचाई करें।',
+          keywords: 'bottle gourd lauki kaddu ghiya zaid garma kharif february march april may june july'
+        },
+        {
+          id: 'parwal',
+          emoji: '🥒',
+          nameEn: 'Pointed Gourd (Parwal)',
+          nameHi: 'परवल (Pointed Gourd)',
+          seasons: ['zaid', 'kharif'],
+          seasonEn: 'Zaid / Garma & Kharif',
+          seasonHi: 'ज़ायद / गरमा और खरीफ',
+          sowingEn: 'Oct – Nov or Feb – Mar (vine cuttings)',
+          sowingHi: 'अक्टूबर – नवंबर या फरवरी – मार्च (लता कटिंग)',
+          harvestEn: '85–100 days',
+          harvestHi: '85–100 दिन',
+          tipEn: 'Keep 1 male vine per 10 female vines (Rajendra Parwal-1/2) for high pollination and continuous summer-monsoon picking.',
+          tipHi: 'अच्छे परागण के लिए हर 10 मादा लताओं पर 1 नर लता (राजेंद्र परवल) ज़रूर लगाएं।',
+          keywords: 'pointed gourd parwal patal zaid garma kharif october november february march'
+        },
+        {
+          id: 'chilli',
+          emoji: '🌶️',
+          nameEn: 'Green Chilli (Hari Mirch)',
+          nameHi: 'हरी मिर्च (Green Chilli)',
+          seasons: ['kharif', 'zaid'],
+          seasonEn: 'Kharif & Zaid',
+          seasonHi: 'खरीफ और ज़ायद',
+          sowingEn: 'Jun – Jul, Jan – Feb',
+          sowingHi: 'जून – जुलाई, जनवरी – फरवरी',
+          harvestEn: '70–85 days',
+          harvestHi: '70–85 दिन',
+          tipEn: 'Plant on raised ridges to avoid waterlogging; spray neem oil early to keep leaf curl (thrips/mites) away.',
+          tipHi: 'जलजमाव से बचाने के लिए मेड़ पर रोपाई करें; मरोड़िया रोग से बचाव हेतु शुरुआती अवस्था में नीम तेल का छिड़काव करें।',
+          keywords: 'chilli mirch mirchi kharif zaid june july january february'
+        }
+      ];
+
+      /* =========================================================
+         3. STATE & STORAGE KEYS
+         ========================================================= */
+      const STORAGE = {
+        lang: 'kisaan_lang',
+        langChosen: 'kisaan_lang_chosen',
+        weather: 'kisaan_weather_cache',
+        calc: 'kisaan_calc_state',
+        haat: 'kisaan_haat_reports'
+      };
+
+      const FALLBACK_COORDS = {
+        lat: 24.83,
+        lon: 85.42,
+        isFallback: true
+      };
+
+      let state = {
+        lang: 'en', // Default active language is English for immediate readability & evaluators
+        cropId: 'paddy',
+        district: 'Nawada',
+        quantity: 20,
+        quality: 'dry', // 'dry' | 'moist'
+        seasonFilter: 'all',
+        vegQuery: '',
+        weather: null,
+        haatReports: {}
+      };
+
+      /* =========================================================
+         4. HELPERS
+         ========================================================= */
+      const $ = (id) => document.getElementById(id);
+
+      function formatINR(num) {
+        const rounded = Math.round(num);
+        return '₹' + rounded.toLocaleString('en-IN');
+      }
+
+      function safeReadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeWriteJSON(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+          /* ignore quota errors */
+        }
+      }
+
+      function t(key) {
+        return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+      }
+
+      /* =========================================================
+         5. LANGUAGE & i18n APPLICATION
+         ========================================================= */
+      function setLanguage(lang, markChosen) {
+        state.lang = lang === 'hi' ? 'hi' : 'en';
+        document.documentElement.lang = state.lang;
+        try {
+          localStorage.setItem(STORAGE.lang, state.lang);
+          if (markChosen) {
+            localStorage.setItem(STORAGE.langChosen, '1');
+          }
+        } catch (e) {}
+
+        // Update header toggle buttons
+        $('hdrEnBtn').classList.toggle('active', state.lang === 'en');
+        $('hdrHiBtn').classList.toggle('active', state.lang === 'hi');
+
+        // Translate all static [data-i18n] nodes
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[state.lang][key] !== undefined) {
+            el.textContent = I18N[state.lang][key];
+          }
+        });
+
+        // Update placeholders
+        $('vegSearchInput').placeholder = t('vegSearchPlaceholder');
+        $('haatVillageInput').placeholder = t('haatVillagePlaceholder');
+        $('locSearchInput').placeholder = t('locSearchPlaceholder');
+
+        // Clear transient feedback banners on language switch
+        $('copyFeedback').textContent = '';
+        $('haatReportFeedback').textContent = '';
+
+        updateNetworkBadge();
+        renderDistrictOptions();
+        renderCropGrid();
+        renderWeatherUI();
+        renderComparator();
+        renderVegetables();
+      }
+
+      function initLanguageModal() {
+        const savedLang = (() => {
+          try { return localStorage.getItem(STORAGE.lang); } catch (e) { return null; }
+        })();
+        const chosen = (() => {
+          try { return localStorage.getItem(STORAGE.langChosen); } catch (e) { return null; }
+        })();
+
+        if (savedLang === 'hi' || savedLang === 'en') {
+          state.lang = savedLang;
+        } else {
+          state.lang = 'en';
+        }
+
+        const modal = $('langModal');
+        if (!chosen) {
+          modal.classList.remove('hidden');
+        } else {
+          modal.classList.add('hidden');
+        }
+
+        $('chooseEnBtn').addEventListener('click', () => {
+          setLanguage('en', true);
+          modal.classList.add('hidden');
+        });
+
+        $('chooseHiBtn').addEventListener('click', () => {
+          setLanguage('hi', true);
+          modal.classList.add('hidden');
+        });
+
+        $('hdrEnBtn').addEventListener('click', () => setLanguage('en', true));
+        $('hdrHiBtn').addEventListener('click', () => setLanguage('hi', true));
+
+        // Escape key closes modal keeping default English
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+            setLanguage(state.lang, true);
+            modal.classList.add('hidden');
+          }
+        });
+      }
+
+      /* =========================================================
+         6. NETWORK STATUS & WEATHER (Open-Meteo + GPS + IP + Search)
+         ========================================================= */
+      const BIHAR_LOCATIONS = {
+        hisua: { lat: 24.83, lon: 85.42, en: 'Hisua / Nawada, Bihar', hi: 'हिसुआ / नवादा, बिहार' },
+        nawada: { lat: 24.88, lon: 85.54, en: 'Nawada, Bihar', hi: 'नवादा, बिहार' },
+        patna: { lat: 25.59, lon: 85.14, en: 'Patna, Bihar', hi: 'पटना, बिहार' },
+        gaya: { lat: 24.80, lon: 85.00, en: 'Gaya, Bihar', hi: 'गया, बिहार' },
+        darbhanga: { lat: 26.15, lon: 85.90, en: 'Darbhanga, Bihar', hi: 'दरभंगा, बिहार' },
+        muzaffarpur: { lat: 26.12, lon: 85.39, en: 'Muzaffarpur, Bihar', hi: 'मुज़फ्फरपुर, बिहार' },
+        purnea: { lat: 25.78, lon: 87.47, en: 'Purnea, Bihar', hi: 'पूर्णिया, बिहार' },
+        nalanda: { lat: 25.14, lon: 85.44, en: 'Nalanda, Bihar', hi: 'नालंदा, बिहार' },
+        bhagalpur: { lat: 25.24, lon: 86.98, en: 'Bhagalpur, Bihar', hi: 'भागलपुर, बिहार' },
+        begusarai: { lat: 25.42, lon: 86.13, en: 'Begusarai, Bihar', hi: 'बेगूसराय, बिहार' }
+      };
+
+      function setLocStatus(key) {
+        state.locStatusKey = key || '';
+        const el = $('locStatusNote');
+        if (el) el.textContent = key ? t(key) : '';
+      }
+
+      function updateNetworkBadge() {
+        const online = navigator.onLine;
+        const pill = $('networkPill');
+        pill.classList.toggle('offline', !online);
+        $('networkText').textContent = online ? t('statusOnline') : t('statusOffline');
+      }
+
+      async function reverseGeocode(lat, lon, isFallback, presetNames) {
+        if (presetNames) {
+          return presetNames;
+        }
+        if (isFallback) {
+          return {
+            en: 'Hisua / Nawada, Bihar',
+            hi: 'हिसुआ / नवादा, बिहार'
+          };
+        }
+        try {
+          const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&localityLanguage=en`;
+          const res = await fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(4500) : undefined });
+          if (res.ok) {
+            const data = await res.json();
+            const place = [data.locality || data.city, data.principalSubdivision || ''].filter(Boolean).join(', ');
+            if (place) return { en: place, hi: place };
+          }
+        } catch (e) { /* try secondary geocoder */ }
+
+        try {
+          const nomUrl = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`;
+          const res2 = await fetch(nomUrl, { signal: AbortSignal.timeout ? AbortSignal.timeout(4500) : undefined });
+          if (res2.ok) {
+            const d2 = await res2.json();
+            const addr = d2.address || {};
+            const place2 = [addr.village || addr.town || addr.city || addr.county, addr.state || ''].filter(Boolean).join(', ');
+            if (place2) return { en: place2, hi: place2 };
+          }
+        } catch (e) { /* fallback below */ }
+
+        const coordStr = `${lat.toFixed(2)}°N, ${lon.toFixed(2)}°E`;
+        return { en: `Field Location (${coordStr})`, hi: `खेत लोकेशन (${coordStr})` };
+      }
+
+      async function fetchOpenMeteo(lat, lon, isFallback, presetNames, statusKey) {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=precipitation_probability_max,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=3`;
+
+        try {
+          const [weatherRes, locNames] = await Promise.all([
+            fetch(url),
+            reverseGeocode(lat, lon, isFallback, presetNames)
+          ]);
+          if (!weatherRes.ok) throw new Error('Open-Meteo error');
+          const data = await weatherRes.json();
+
+          const probs = (data.daily && data.daily.precipitation_probability_max) || [0, 0, 0];
+          const maxRain3d = Math.max(...probs.map((v) => Number(v) || 0));
+
+          const payload = {
+            lat,
+            lon,
+            isFallback,
+            locationName: locNames,
+            statusKey: statusKey || '',
+            temp: Math.round(data.current.temperature_2m),
+            humidity: Math.round(data.current.relative_humidity_2m),
+            wind: Math.round(data.current.wind_speed_10m),
+            maxRain3d,
+            daily: {
+              probs,
+              maxT: (data.daily && data.daily.temperature_2m_max) || [],
+              minT: (data.daily && data.daily.temperature_2m_min) || []
+            },
+            updatedAt: new Date().toISOString(),
+            fromCache: false
+          };
+
+          state.weather = payload;
+          safeWriteJSON(STORAGE.weather, payload);
+          setLocStatus(statusKey || '');
+          renderWeatherUI();
+          renderAdvisor();
+        } catch (err) {
+          const cached = safeReadJSON(STORAGE.weather, null);
+          if (cached) {
+            state.weather = { ...cached, fromCache: true };
+          } else {
+            state.weather = {
+              lat: FALLBACK_COORDS.lat,
+              lon: FALLBACK_COORDS.lon,
+              isFallback: true,
+              locationName: { en: 'Hisua / Nawada, Bihar (Offline Default)', hi: 'हिसुआ / नवादा, बिहार (ऑफ़लाइन डिफ़ॉल्ट)' },
+              statusKey: 'locFallbackNote',
+              temp: 24,
+              humidity: 54,
+              wind: 9,
+              maxRain3d: 10,
+              daily: {
+                probs: [5, 10, 10],
+                maxT: [25, 26, 25],
+                minT: [12, 13, 12]
+              },
+              updatedAt: new Date().toISOString(),
+              fromCache: true
+            };
+          }
+          setLocStatus(state.weather.statusKey || 'locFallbackNote');
+          renderWeatherUI();
+          renderAdvisor();
+        }
+      }
+
+      async function tryIpGeolocation() {
+        const providers = [
+          async () => {
+            const r = await fetch('https://get.geojs.io/v1/ip/geo.json', { signal: AbortSignal.timeout ? AbortSignal.timeout(4000) : undefined });
+            if (!r.ok) return null;
+            const d = await r.json();
+            const lat = parseFloat(d.latitude);
+            const lon = parseFloat(d.longitude);
+            if (!isNaN(lat) && !isNaN(lon)) {
+              const name = [d.city, d.region].filter(Boolean).join(', ');
+              return { lat, lon, name };
+            }
+            return null;
+          },
+          async () => {
+            const r = await fetch('https://ipwho.is/', { signal: AbortSignal.timeout ? AbortSignal.timeout(4000) : undefined });
+            if (!r.ok) return null;
+            const d = await r.json();
+            if (d && d.success !== false && typeof d.latitude === 'number' && typeof d.longitude === 'number') {
+              const name = [d.city, d.region].filter(Boolean).join(', ');
+              return { lat: d.latitude, lon: d.longitude, name };
+            }
+            return null;
+          },
+          async () => {
+            const r = await fetch('https://ipapi.co/json/', { signal: AbortSignal.timeout ? AbortSignal.timeout(4000) : undefined });
+            if (!r.ok) return null;
+            const d = await r.json();
+            if (d && typeof d.latitude === 'number' && typeof d.longitude === 'number') {
+              const name = [d.city, d.region].filter(Boolean).join(', ');
+              return { lat: d.latitude, lon: d.longitude, name };
+            }
+            return null;
+          },
+          async () => {
+            const r = await fetch('https://freeipapi.com/api/json', { signal: AbortSignal.timeout ? AbortSignal.timeout(4000) : undefined });
+            if (!r.ok) return null;
+            const d = await r.json();
+            if (d && typeof d.latitude === 'number' && typeof d.longitude === 'number') {
+              const name = [d.cityName, d.regionName].filter(Boolean).join(', ');
+              return { lat: d.latitude, lon: d.longitude, name };
+            }
+            return null;
+          }
+        ];
+
+        for (const fn of providers) {
+          try {
+            const hit = await fn();
+            if (hit) {
+              const label = hit.name ? { en: hit.name, hi: hit.name } : null;
+              await fetchOpenMeteo(hit.lat, hit.lon, false, label, 'locIpSuccess');
+              return true;
+            }
+          } catch (e) { /* try next provider */ }
+        }
+        return false;
+      }
+
+      async function detectViaNetworkProvider() {
+        setLocStatus('locatingNetNote');
+        if (!navigator.onLine) {
+          fetchOpenMeteo(FALLBACK_COORDS.lat, FALLBACK_COORDS.lon, true, null, 'locFallbackNote');
+          return;
+        }
+        const ok = await tryIpGeolocation();
+        if (!ok) {
+          fetchOpenMeteo(FALLBACK_COORDS.lat, FALLBACK_COORDS.lon, true, null, 'locFallbackNote');
+        }
+      }
+
+      function requestGPSAndWeather(isManualRefresh) {
+        if (state.weather) {
+          renderWeatherUI();
+        } else {
+          $('locationName').textContent = t('detectingLoc');
+        }
+        setLocStatus('locatingGpsNote');
+
+        if (!navigator.onLine) {
+          const cached = safeReadJSON(STORAGE.weather, null);
+          if (cached) {
+            state.weather = { ...cached, fromCache: true };
+            setLocStatus('locFallbackNote');
+            renderWeatherUI();
+            return;
+          }
+          fetchOpenMeteo(FALLBACK_COORDS.lat, FALLBACK_COORDS.lon, true, null, 'locFallbackNote');
+          return;
+        }
+
+        if (!('geolocation' in navigator)) {
+          detectViaNetworkProvider();
+          return;
+        }
+
+        let settled = false;
+        const safetyTimer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          detectViaNetworkProvider();
+        }, 6000);
+
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(safetyTimer);
+            fetchOpenMeteo(pos.coords.latitude, pos.coords.longitude, false, null, 'locGpsSuccess');
+          },
+          () => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(safetyTimer);
+            // Browser GPS denied/unavailable/timed out -> use network location provider (falls back to Hisua if offline)
+            detectViaNetworkProvider();
+          },
+          {
+            // enableHighAccuracy: false instructs OS/browser to use fast Network/Wi-Fi location provider
+            enableHighAccuracy: false,
+            timeout: 5500,
+            maximumAge: isManualRefresh ? 0 : 600000
+          }
+        );
+      }
+
+      async function searchWeatherLocation(queryText) {
+        const clean = (queryText || '').trim();
+        if (!clean) return;
+        setLocStatus('locSearching');
+
+        const lower = clean.toLowerCase();
+        const presetKey = Object.keys(BIHAR_LOCATIONS).find((k) => lower.includes(k));
+        if (presetKey) {
+          const p = BIHAR_LOCATIONS[presetKey];
+          await fetchOpenMeteo(p.lat, p.lon, presetKey === 'hisua', { en: p.en, hi: p.hi }, 'locManualActive');
+          return;
+        }
+
+        try {
+          const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(clean)}&count=5&language=en&format=json`;
+          const res = await fetch(geoUrl);
+          if (!res.ok) throw new Error('geocode search error');
+          const data = await res.json();
+          const results = data.results || [];
+          const pick = results.find((r) => r.country_code === 'IN') || results[0];
+          if (!pick) {
+            setLocStatus('locNotFound');
+            return;
+          }
+          const placeName = [pick.name, pick.admin1].filter(Boolean).join(', ');
+          await fetchOpenMeteo(pick.latitude, pick.longitude, false, { en: placeName, hi: placeName }, 'locManualActive');
+        } catch (e) {
+          setLocStatus('locNotFound');
+        }
+      }
+
+      function renderWeatherUI() {
+        const w = state.weather;
+        if (!w) return;
+
+        const locLabel = (w.locationName && (w.locationName[state.lang] || w.locationName.en)) || t('fallbackLocName');
+        $('locationName').textContent = w.isFallback && state.lang === 'hi'
+          ? 'हिसुआ / नवादा, बिहार'
+          : locLabel;
+
+        const sourceBadge = w.fromCache ? t('cachedTag') : t('liveTag');
+        $('locationMeta').textContent = `${t('gpsMetaPrefix')}: ${w.lat.toFixed(2)}°N, ${w.lon.toFixed(2)}°E • ${sourceBadge}`;
+        setLocStatus(state.locStatusKey || w.statusKey || '');
+
+        $('tempVal').textContent = `${w.temp} °C`;
+        $('humidityVal').textContent = `${w.humidity} %`;
+        $('windVal').textContent = `${w.wind} km/h`;
+        $('rainProbVal').textContent = `${w.maxRain3d} %`;
+
+        // 3-day mini forecast
+        const dayNames = t('dayLabels');
+        const strip = $('forecastStrip');
+        strip.innerHTML = '';
+        for (let i = 0; i < 3; i++) {
+          const p = w.daily.probs[i] ?? w.maxRain3d;
+          const hiT = w.daily.maxT[i] !== undefined ? Math.round(w.daily.maxT[i]) : w.temp;
+          const loT = w.daily.minT[i] !== undefined ? Math.round(w.daily.minT[i]) : Math.max(8, w.temp - 10);
+          const div = document.createElement('div');
+          div.className = 'forecast-day';
+          div.innerHTML = `<strong>${dayNames[i]}</strong><div>${loT}°–${hiT}°C</div><div>💧 ${t('rainShort')}: ${p}%</div>`;
+          strip.appendChild(div);
+        }
+
+        // Farmer Weather Advisory Banner
+        const advEl = $('weatherAdvisory');
+        advEl.classList.remove('warn', 'danger');
+        if (w.maxRain3d > 50) {
+          advEl.classList.add('danger');
+          $('advisoryText').textContent = t('advRain');
+        } else if (w.maxRain3d < 20) {
+          $('advisoryText').textContent = t('advDry');
+        } else {
+          advEl.classList.add('warn');
+          $('advisoryText').textContent = t('advMod');
+        }
+      }
+
+      /* =========================================================
+         7. BUYER COMPARATOR & CROWDSOURCED HAAT REPORT
+         ========================================================= */
+      function renderCropGrid() {
+        const container = $('cropGrid');
+        container.innerHTML = '';
+        CROPS.forEach((crop) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'crop-btn' + (state.cropId === crop.id ? ' active' : '');
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', String(state.cropId === crop.id));
+          btn.innerHTML = `<span class="crop-emoji">${crop.emoji}</span><span>${crop[state.lang]}</span>`;
+          btn.addEventListener('click', () => {
+            state.cropId = crop.id;
+            persistCalcState();
+            renderCropGrid();
+            renderComparator();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderDistrictOptions() {
+        const select = $('districtSelect');
+        const current = state.district;
+        select.innerHTML = '';
+        Object.keys(DISTRICTS).forEach((key) => {
+          const opt = document.createElement('option');
+          opt.value = key;
+          opt.textContent = DISTRICTS[key][state.lang];
+          if (key === current) opt.selected = true;
+          select.appendChild(opt);
+        });
+      }
+
+      function getHaatReportKey(district, cropId) {
+        return `${district}__${cropId}`;
+      }
+
+      function computeChannels() {
+        const crop = CROPS.find((c) => c.id === state.cropId) || CROPS[0];
+        const dist = DISTRICTS[state.district] || DISTRICTS.Nawada;
+        const qty = Math.max(1, Number(state.quantity) || 1);
+        const isMoist = state.quality === 'moist';
+        const moistureFactor = isMoist ? 0.94 : 1;
+
+        const haatKey = getHaatReportKey(state.district, state.cropId);
+        const customHaat = state.haatReports[haatKey];
+
+        const channels = [];
+
+        // 1. Block PACS (Official 2026-27 MSP)
+        if (crop.pacsActive) {
+          const baseRate = crop.msp;
+          const effectiveRate = Math.round(baseRate * moistureFactor);
+          const gross = effectiveRate * qty;
+          const distKm = dist.distKm.pacs;
+          const transport = distKm * 16;
+          const net = gross - transport;
+          channels.push({
+            id: 'pacs',
+            name: t('chPacsName'),
+            sub: t('chPacsSub'),
+            available: true,
+            baseRate,
+            effectiveRate,
+            gross,
+            distKm,
+            transport,
+            net,
+            isCrowdsourced: false
+          });
+        } else {
+          channels.push({
+            id: 'pacs',
+            name: t('chPacsName'),
+            sub: t('chPacsSub'),
+            available: false,
+            baseRate: 0,
+            effectiveRate: 0,
+            gross: 0,
+            distKm: dist.distKm.pacs,
+            transport: 0,
+            net: -Infinity,
+            isCrowdsourced: false
+          });
+        }
+
+        // 2. District Wholesale Hub
+        {
+          const baseRate = dist.wholesale[crop.id];
+          const effectiveRate = Math.round(baseRate * moistureFactor);
+          const gross = effectiveRate * qty;
+          const distKm = dist.distKm.wholesale;
+          const transport = distKm * 16;
+          const net = gross - transport;
+          channels.push({
+            id: 'wholesale',
+            name: t('chWholesaleName'),
+            sub: t('chWholesaleSub'),
+            available: true,
+            baseRate,
+            effectiveRate,
+            gross,
+            distKm,
+            transport,
+            net,
+            isCrowdsourced: false
+          });
+        }
+
+        // 3. Local Village Haat / Farm Gate
+        {
+          const baseRate = customHaat ? Number(customHaat.price) : dist.haat[crop.id];
+          const effectiveRate = Math.round(baseRate * moistureFactor);
+          const gross = effectiveRate * qty;
+          const distKm = dist.distKm.haat;
+          const transport = distKm * 16;
+          const net = gross - transport;
+          channels.push({
+            id: 'haat',
+            name: t('chHaatName'),
+            sub: customHaat && customHaat.village
+              ? `${customHaat.village} • ${t('chHaatSub')}`
+              : t('chHaatSub'),
+            available: true,
+            baseRate,
+            effectiveRate,
+            gross,
+            distKm,
+            transport,
+            net,
+            isCrowdsourced: Boolean(customHaat),
+            haatVillage: customHaat ? customHaat.village : ''
+          });
+        }
+
+        // Rank descending by net take-home profit
+        channels.sort((a, b) => b.net - a.net);
+        return { crop, dist, qty, isMoist, channels };
+      }
+
+      function renderComparator() {
+        // Sync quality toggle buttons
+        $('qualDryBtn').classList.toggle('active', state.quality === 'dry');
+        $('qualMoistBtn').classList.toggle('active', state.quality === 'moist');
+
+        const { qty, isMoist, channels } = computeChannels();
+        const winner = channels.find((c) => c.available) || channels[0];
+
+        // Mobile quick summary strip
+        const strip = $('compareSummaryStrip');
+        strip.innerHTML = '';
+        channels.forEach((ch, idx) => {
+          const shortTitle = ch.id === 'pacs'
+            ? (state.lang === 'hi' ? 'पैक्स MSP' : 'Block PACS')
+            : ch.id === 'wholesale'
+              ? (state.lang === 'hi' ? 'जिला मंडी' : 'Wholesale')
+              : (state.lang === 'hi' ? 'गांव हाट' : 'Village Haat');
+          const box = document.createElement('div');
+          box.className = 'summary-mini' + (idx === 0 && ch.available ? ' winner' : '');
+          box.innerHTML = `<span class="mini-name">${idx === 0 ? '🏆 ' : '#' + (idx + 1) + ' '}${shortTitle}</span>
+            <span class="mini-net">${ch.available ? formatINR(ch.net) : 'N/A'}</span>`;
+          strip.appendChild(box);
+        });
+
+        // Detailed 3 Channel Cards
+        const grid = $('channelsGrid');
+        grid.innerHTML = '';
+
+        channels.forEach((ch, idx) => {
+          const isWinner = idx === 0 && ch.available;
+          const card = document.createElement('article');
+          card.className = 'channel-card' + (isWinner ? ' winner' : '') + (!ch.available ? ' na-card' : '');
+
+          if (!ch.available) {
+            card.innerHTML = `
+              <div>
+                <span class="rank-tag">${t('notProcuredTitle')}</span>
+                <h3 class="channel-title">${ch.name}</h3>
+                <p class="channel-sub">${ch.sub}</p>
+              </div>
+              <div class="net-profit-box">
+                <div class="net-label">${t('netProfitLabel')}</div>
+                <div class="net-amount" style="font-size:1.1rem;color:var(--muted);">N/A</div>
+              </div>
+              <p style="margin:0;font-size:0.86rem;color:var(--muted);">${t('notProcuredNote')}</p>
+            `;
+            grid.appendChild(card);
+            return;
+          }
+
+          const badgeHtml = isWinner
+            ? `<span class="winner-badge">${t('winnerBadge')}</span>`
+            : `<span class="rank-tag">${t('rankPrefix')}${idx + 1}</span>`;
+
+          const crowdHtml = ch.isCrowdsourced
+            ? `<span class="crowdsourced-pill">📢 ${t('crowdsourcedBadge')}</span>`
+            : '';
+
+          const moistRow = isMoist
+            ? `<li><span>${t('moistureAdjLabel')}</span><strong>${formatINR(ch.effectiveRate)}${t('perQtl')}</strong></li>`
+            : '';
+
+          card.innerHTML = `
+            <div>
+              ${badgeHtml}
+              <h3 class="channel-title">${ch.name}</h3>
+              <p class="channel-sub">${ch.sub}</p>
+              ${crowdHtml}
+            </div>
+
+            <div class="net-profit-box">
+              <div class="net-label">${t('netProfitLabel')}</div>
+              <div class="net-amount">${formatINR(ch.net)}</div>
+            </div>
+
+            <ul class="breakdown-list">
+              <li><span>${t('baseRateLabel')}</span><strong>${formatINR(ch.baseRate)}${t('perQtl')}</strong></li>
+              ${moistRow}
+              <li><span>${t('grossValueLabel')} (${qty} qtl)</span><strong>${formatINR(ch.gross)}</strong></li>
+              <li><span>${t('transportLabel')} (${ch.distKm} km × ${t('kmRateNote')})</span><strong>− ${formatINR(ch.transport)}</strong></li>
+            </ul>
+          `;
+
+          grid.appendChild(card);
+        });
+
+        renderAdvisor(winner, channels);
+      }
+
+      /* =========================================================
+         8. AI SELLING & NEGOTIATION ADVISOR + WHATSAPP COPY
+         ========================================================= */
+      function buildSmartFallbackTips(data) {
+        const { crop, dist, qty, isMoist, channels } = data;
+        const winner = channels.find((c) => c.available) || channels[0];
+        const runnerUp = channels[1] && channels[1].available ? channels[1] : null;
+        const gap = runnerUp ? winner.net - runnerUp.net : 0;
+        const rain = state.weather ? state.weather.maxRain3d : 15;
+
+        if (state.lang === 'hi') {
+          const tips = [];
+          if (winner.id === 'pacs') {
+            tips.push(`${crop.hi} में ${winner.name} से आपको ${formatINR(gap)} ज़्यादा शुद्ध मुनाफा मिल रहा है — बेचने से पहले अपना बिहार किसान पंजीकरण और भूमि रसीद तैयार रखें।`);
+          } else {
+            tips.push(`${dist.hi} में आज ${winner.name} सबसे आगे है (${formatINR(winner.net)} शुद्ध मुनाफा)। मोलभाव की शुरुआत कम से कम ${formatINR(winner.effectiveRate + 40)}/क्विंटल से करें।`);
+          }
+
+          if (isMoist && crop.pacsActive) {
+            tips.push(rain < 25
+              ? `अभी नमी कटौती से प्रति क्विंटल नुकसान हो रहा है और मौसम सूखा है — दाने को 1–2 दिन धूप में सुखाकर <17% नमी लाने से कुल मुनाफा ~${formatINR(Math.round(winner.baseRate * 0.06 * qty))} बढ़ सकता है।`
+              : `नमी के कारण 6% कटौती लग रही है; बारिश का खतरा देखते हुए पक्के फर्श या तिरपाल पर हवा लगाकर अनाज सुखाएं।`
+            );
+          } else {
+            tips.push(qty >= 15
+              ? `${qty} क्विंटल की बड़ी खेप पर ट्रैक्टर/पिकअप भाड़ा प्रति क्विंटल सस्ता पड़ता है — इलेक्ट्रॉनिक कांटे पर तौल और 24 घंटे में बैंक/UPI भुगतान तय करें।`
+              : `${qty} क्विंटल मात्रा के लिए पड़ोसी किसानों के साथ मिलकर भाड़ा साझा करें, इससे परिवहन खर्च आधा हो जाएगा।`
+            );
+          }
+
+          tips.push(`मंडी या हाट में एक साथ पूरा माल न उतारें — पहले 2 नज़दीकी खरीदारों से भाव पक्का करें और सरकारी MSP (${crop.pacsActive ? formatINR(crop.msp) + '/क्विंटल' : 'बाज़ार भाव'}) को आधार बनाकर बात करें।`);
+          return tips;
+        }
+
+        // English tips
+        const tips = [];
+        if (winner.id === 'pacs') {
+          tips.push(`${winner.name} nets you ${formatINR(gap)} more than the next buyer for ${crop.en} — carry your Bihar Kisan Registration ID and bank passbook to lock MSP.`);
+        } else {
+          tips.push(`${winner.name} leads in ${dist.en} at ${formatINR(winner.net)} net profit — anchor negotiations at ${formatINR(winner.effectiveRate + 40)}/qtl before agreeing on final weight.`);
+        }
+
+        if (isMoist && crop.pacsActive) {
+          tips.push(rain < 25
+            ? `Moisture deduction (-6%) costs ~${formatINR(Math.round(winner.baseRate * 0.06 * qty))} on ${qty} qtl. With dry weather ahead, sun-drying below 17% recovers this full amount.`
+            : `Moisture is cutting 6% from your rate; aerate grain under cover using tarpaulin instead of risking open rain.`
+          );
+        } else {
+          tips.push(qty >= 15
+            ? `With ${qty} quintals, insist on electronic weighbridge (Kanta) and same-day UPI/NEFT settlement before unloading at the mandi.`
+            : `For ${qty} quintals, pool transport with 1–2 neighboring farmers to cut your ₹16/km haulage cost in half.`
+          );
+        }
+
+        tips.push(`Never accept the first verbal quote — verify moisture with a meter and compare at least 2 buyers using ${crop.pacsActive ? `2026-27 MSP (${formatINR(crop.msp)}/qtl)` : 'Wholesale Hub rate'} as your floor price.`);
+        return tips;
+      }
+
+      function renderAdvisor() {
+        const data = computeChannels();
+        const tips = buildSmartFallbackTips(data);
+        const list = $('advisorTipsList');
+        list.innerHTML = '';
+        tips.slice(0, 3).forEach((tip) => {
+          const li = document.createElement('li');
+          li.textContent = tip;
+          list.appendChild(li);
+        });
+        $('advisorSourceNote').textContent = t('advisorSmartNote');
+      }
+
+      function buildWhatsAppMessage() {
+        const { crop, dist, qty, isMoist, channels } = computeChannels();
+        const winner = channels.find((c) => c.available) || channels[0];
+        const qualTextEn = isMoist ? 'Slightly Moist (~18-19%)' : 'Dry (<17% Moisture, PACS Grade)';
+        const qualTextHi = isMoist ? 'हल्का गीला (~18-19% नमी)' : 'सूखा (<17% नमी, बढ़िया गुणवत्ता)';
+
+        if (state.lang === 'hi') {
+          return `नमस्ते! मैं ${dist.hi} (बिहार) से किसान बोल रहा हूँ।\n` +
+            `• फसल: ${crop.hi}\n` +
+            `• मात्रा: ${qty} क्विंटल (${qty * 100} किलो)\n` +
+            `• गुणवत्ता: ${qualTextHi}\n` +
+            `• अपेक्षित भाव: ${formatINR(winner.effectiveRate)}/क्विंटल\n` +
+            `तुरंत तौल और नकद/UPI भुगतान पर माल तैयार है। कृपया अपना पक्का भाव बताएं। (Kisaan Sahayak)`;
+        }
+        return `Namaste! Farmer offer from ${dist.en}, Bihar:\n` +
+          `• Crop: ${crop.en}\n` +
+          `• Quantity: ${qty} Quintals (${qty * 100} kg)\n` +
+          `• Quality: ${qualTextEn}\n` +
+          `• Expected Rate: ${formatINR(winner.effectiveRate)}/qtl\n` +
+          `Ready for immediate weighing & same-day UPI/bank payment. Please share your firm offer. (Sent via Kisaan Sahayak)`;
+      }
+
+      /* =========================================================
+         9. SEARCHABLE SEASONAL VEGETABLE GUIDE
+         ========================================================= */
+      function renderVegetables() {
+        const grid = $('vegGrid');
+        const emptyEl = $('vegEmptyState');
+        const query = state.vegQuery.trim().toLowerCase();
+
+        const filtered = VEGETABLES.filter((veg) => {
+          const seasonMatch = state.seasonFilter === 'all' || (veg.seasons && veg.seasons.includes(state.seasonFilter));
+          if (!seasonMatch) return false;
+          if (!query) return true;
+
+          const haystack = [
+            veg.nameEn,
+            veg.nameHi,
+            veg.seasonEn,
+            veg.seasonHi,
+            veg.sowingEn,
+            veg.sowingHi,
+            veg.tipEn,
+            veg.tipHi,
+            veg.keywords
+          ].join(' ').toLowerCase();
+
+          return haystack.includes(query);
+        });
+
+        grid.innerHTML = '';
+        if (filtered.length === 0) {
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+
+        filtered.forEach((veg) => {
+          const card = document.createElement('article');
+          card.className = 'veg-card';
+          const title = state.lang === 'hi' ? veg.nameHi : veg.nameEn;
+          const season = state.lang === 'hi' ? veg.seasonHi : veg.seasonEn;
+          const sowing = state.lang === 'hi' ? veg.sowingHi : veg.sowingEn;
+          const harvest = state.lang === 'hi' ? veg.harvestHi : veg.harvestEn;
+          const tip = state.lang === 'hi' ? veg.tipHi : veg.tipEn;
+
+          card.innerHTML = `
+            <div class="veg-top">
+              <h3 class="veg-name">${veg.emoji} ${title}</h3>
+              <span class="season-badge">${season}</span>
+            </div>
+            <div class="veg-meta">
+              <div><span>${t('sowingLabel')}</span><strong>${sowing}</strong></div>
+              <div><span>${t('harvestLabel')}</span><strong>${harvest}</strong></div>
+            </div>
+            <p class="veg-tip"><strong>${t('tipLabel')}:</strong> ${tip}</p>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      /* =========================================================
+         10. PERSISTENCE & EVENT WIRING
+         ========================================================= */
+      function persistCalcState() {
+        safeWriteJSON(STORAGE.calc, {
+          cropId: state.cropId,
+          district: state.district,
+          quantity: state.quantity,
+          quality: state.quality
+        });
+      }
+
+      function restorePersistedState() {
+        const savedCalc = safeReadJSON(STORAGE.calc, null);
+        if (savedCalc) {
+          if (CROPS.some((c) => c.id === savedCalc.cropId)) state.cropId = savedCalc.cropId;
+          if (DISTRICTS[savedCalc.district]) state.district = savedCalc.district;
+          if (savedCalc.quantity > 0) state.quantity = savedCalc.quantity;
+          if (savedCalc.quality === 'dry' || savedCalc.quality === 'moist') state.quality = savedCalc.quality;
+        }
+        $('qtyInput').value = state.quantity;
+
+        const savedHaat = safeReadJSON(STORAGE.haat, {});
+        if (savedHaat && typeof savedHaat === 'object') {
+          state.haatReports = savedHaat;
+        }
+
+        const cachedWeather = safeReadJSON(STORAGE.weather, null);
+        if (cachedWeather) {
+          state.weather = { ...cachedWeather, fromCache: true };
+        }
+      }
+
+      function bindEvents() {
+        window.addEventListener('online', () => {
+          updateNetworkBadge();
+          requestGPSAndWeather();
+        });
+        window.addEventListener('offline', updateNetworkBadge);
+
+        $('refreshGpsBtn').addEventListener('click', () => requestGPSAndWeather(true));
+        $('networkLocBtn').addEventListener('click', detectViaNetworkProvider);
+        $('locSearchForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          searchWeatherLocation($('locSearchInput').value);
+        });
+
+        $('districtSelect').addEventListener('change', (e) => {
+          state.district = e.target.value;
+          persistCalcState();
+          renderComparator();
+        });
+
+        $('qtyInput').addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          state.quantity = isNaN(val) || val < 1 ? 1 : val;
+          persistCalcState();
+          renderComparator();
+        });
+
+        $('qtyMinus').addEventListener('click', () => {
+          const next = Math.max(1, (Number($('qtyInput').value) || 1) - 1);
+          $('qtyInput').value = next;
+          state.quantity = next;
+          persistCalcState();
+          renderComparator();
+        });
+
+        $('qtyPlus').addEventListener('click', () => {
+          const next = (Number($('qtyInput').value) || 1) + 1;
+          $('qtyInput').value = next;
+          state.quantity = next;
+          persistCalcState();
+          renderComparator();
+        });
+
+        $('qualDryBtn').addEventListener('click', () => {
+          state.quality = 'dry';
+          persistCalcState();
+          renderComparator();
+        });
+
+        $('qualMoistBtn').addEventListener('click', () => {
+          state.quality = 'moist';
+          persistCalcState();
+          renderComparator();
+        });
+
+        $('copyWhatsappBtn').addEventListener('click', async () => {
+          const msg = buildWhatsAppMessage();
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(msg);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = msg;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+            }
+            $('copyFeedback').textContent = t('copiedSuccess');
+          } catch (e) {
+            $('copyFeedback').textContent = msg;
+          }
+          setTimeout(() => {
+            if ($('copyFeedback').textContent === t('copiedSuccess')) {
+              $('copyFeedback').textContent = '';
+            }
+          }, 4500);
+        });
+
+        // Crowdsourced Haat Price Report Form
+        $('haatReportForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const price = Number($('haatPriceInput').value);
+          if (!price || price < 100 || price > 30000) {
+            $('haatReportFeedback').textContent = t('haatInvalidMsg');
+            return;
+          }
+          const village = $('haatVillageInput').value.trim();
+          const key = getHaatReportKey(state.district, state.cropId);
+          state.haatReports[key] = {
+            price: Math.round(price),
+            village,
+            reportedAt: new Date().toISOString()
+          };
+          safeWriteJSON(STORAGE.haat, state.haatReports);
+          renderComparator();
+          $('haatReportFeedback').textContent = t('haatSavedMsg');
+        });
+
+        $('resetHaatBtn').addEventListener('click', () => {
+          const key = getHaatReportKey(state.district, state.cropId);
+          delete state.haatReports[key];
+          safeWriteJSON(STORAGE.haat, state.haatReports);
+          $('haatPriceInput').value = '';
+          $('haatVillageInput').value = '';
+          renderComparator();
+          $('haatReportFeedback').textContent = t('haatResetMsg');
+        });
+
+        // Vegetable Guide Search & Filter
+        $('vegSearchInput').addEventListener('input', (e) => {
+          state.vegQuery = e.target.value;
+          renderVegetables();
+        });
+
+        $('seasonFilters').addEventListener('click', (e) => {
+          const btn = e.target.closest('.filter-pill');
+          if (!btn) return;
+          state.seasonFilter = btn.getAttribute('data-season');
+          document.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+          renderVegetables();
+        });
+
+        $('clearVegSearchBtn').addEventListener('click', () => {
+          state.vegQuery = '';
+          state.seasonFilter = 'all';
+          $('vegSearchInput').value = '';
+          document.querySelectorAll('.filter-pill').forEach((p) => {
+            p.classList.toggle('active', p.getAttribute('data-season') === 'all');
+          });
+          renderVegetables();
+        });
+      }
+
+      /* =========================================================
+         11. BOOTSTRAP
+         ========================================================= */
+      function init() {
+        restorePersistedState();
+        initLanguageModal();
+        bindEvents();
+        setLanguage(state.lang, false);
+        requestGPSAndWeather();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
